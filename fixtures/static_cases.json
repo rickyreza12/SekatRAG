@@ -1,0 +1,48 @@
+[
+  {
+    "id": "python-vulnerable",
+    "language": "python",
+    "source": "import os\nsecret = os.getenv('DEMO_TOKEN')\nprint(secret)\ncommand = input()\nos.system(command)\ndelete_user('fictional')",
+    "expected": [
+      "sensitive-output",
+      "command-injection",
+      "missing-authorization"
+    ]
+  },
+  {
+    "id": "python-fixed",
+    "language": "python",
+    "source": "import os, shlex\nsecret = os.getenv('DEMO_TOKEN')\nprint('redacted')\ncommand = input()\nos.system(shlex.quote(command))\nif is_authorized('fictional'):\n    delete_user('fictional')",
+    "expected": []
+  },
+  {
+    "id": "python-near-miss",
+    "language": "python",
+    "source": "import os\nprint(os.getenv('DEMO_THEME'))\nprint('delete_user(input())')",
+    "expected": []
+  },
+  {
+    "id": "c-vulnerable",
+    "language": "c",
+    "source": "void demo(void) {\n char *token = getenv(\"DEMO_TOKEN\");\n printf(\"%s\", token);\n char buf[32];\n gets(buf);\n strcpy(buf, \"demo\");\n system(buf);\n delete_user(\"fictional\");\n}",
+    "expected": [
+      "sensitive-output",
+      "unsafe-buffer",
+      "unsafe-buffer",
+      "command-injection",
+      "missing-authorization"
+    ]
+  },
+  {
+    "id": "c-fixed",
+    "language": "c",
+    "source": "void demo(void) {\n printf(\"redacted\");\n if (is_authorized(\"fictional\")) {\n delete_user(\"fictional\");\n }\n}",
+    "expected": []
+  },
+  {
+    "id": "c-near-miss",
+    "language": "c",
+    "source": "void demo(void) {\n char *theme = getenv(\"DEMO_THEME\");\n printf(\"%s\", theme);\n}",
+    "expected": []
+  }
+]

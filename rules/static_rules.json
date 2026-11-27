@@ -1,0 +1,18 @@
+[
+  {
+    "id": "sensitive-output",
+    "description": "Sensitive environment value reaches output"
+  },
+  {
+    "id": "command-injection",
+    "description": "Untrusted input reaches shell execution"
+  },
+  {
+    "id": "missing-authorization",
+    "description": "Deletion lacks a recognized authorization guard"
+  },
+  {
+    "id": "unsafe-buffer",
+    "description": "Unsafe C buffer function"
+  }
+]

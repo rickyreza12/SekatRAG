@@ -1,0 +1,3 @@
+# Static analysis
+
+Run `python -m unittest discover -s tools -v` from the repository root. Inspect a source file using `python tools/static_analysis.py --language python path/to/file` (or `--language c`). The scanner parses Python syntax and matches simple C lines; it never executes the input. It is a teaching heuristic, not a sound security analyzer. Aliases, complex control flow, multiline C statements, indirect calls and sanitization context are not modeled. Quoting a shell argument alone does not establish that executing the resulting command is safe; use argument-vector process APIs and an allowlist instead.
